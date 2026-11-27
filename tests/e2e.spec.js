@@ -14,6 +14,19 @@ test.describe('Karma Enterprise — Public Website', () => {
     await expect(page.getByRole('link', { name: /Explore Our Work/i })).toBeVisible()
     await expect(page.getByRole('link', { name: /Plan Your Event/i }).first()).toBeVisible()
 
+    // Ensure tagline is visible below the fixed navbar (not pushed up behind it on laptops/desktops)
+    const eyebrowCheck = await page.evaluate(() => {
+      const nav = document.querySelector('header')
+      const eyebrow = document.querySelector('#home span')
+      const navRect = nav.getBoundingClientRect()
+      const ebRect = eyebrow.getBoundingClientRect()
+      return {
+        text: eyebrow.textContent,
+        belowNav: ebRect.top >= navRect.bottom - 2,
+      }
+    })
+    expect(eyebrowCheck.belowNav).toBe(true)
+
     // Ensure phone/WhatsApp chips and Scroll indicator are removed from #home hero
     const hero = page.locator('#home')
     await expect(hero.locator('a[href^="tel:"]')).toHaveCount(0)

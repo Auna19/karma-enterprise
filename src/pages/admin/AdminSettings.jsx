@@ -8,7 +8,7 @@ import styles from './AdminCMS.module.css'
 export default function AdminSettings() {
   const [form, setForm] = useState({
     business_name: 'Karma Enterprise',
-    tagline: 'Souvenir & Event Planning',
+    tagline: 'Event Planning, Decoration, Catering Services and More',
     email: CONTACT.email,
     phone: CONTACT.phone,
     phone_alt: CONTACT.phoneAlt,
@@ -16,7 +16,7 @@ export default function AdminSettings() {
     instagram: CONTACT.instagram,
     facebook: CONTACT.facebook,
     address: '',
-    seo_title: 'Karma Enterprise | Souvenir & Event Planning',
+    seo_title: 'Karma Enterprise | Event Planning, Decoration, Catering Services and More',
     seo_description: 'Premium event planning and management in Nigeria. Weddings, corporate events, birthday celebrations and more.',
     footer_copyright: `© ${new Date().getFullYear()} Karma Enterprise. All rights reserved.`,
   })

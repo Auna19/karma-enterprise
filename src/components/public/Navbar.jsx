@@ -37,7 +37,7 @@ export default function Navbar() {
           <img src={ASSETS.logo} alt="Karma Enterprise" className={styles.logo} />
           <div className={styles.logoText}>
             <span className={styles.logoMain}>Karma Enterprise</span>
-            <span className={styles.logoSub}>Souvenir &amp; Event Planning</span>
+            <span className={styles.logoSub}>Event Planning, Decoration, Catering Services and More</span>
           </div>
         </a>
 

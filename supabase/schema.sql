@@ -113,7 +113,7 @@ CREATE TABLE IF NOT EXISTS public.testimonials (
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   business_name TEXT NOT NULL DEFAULT 'Karma Enterprise',
-  tagline TEXT DEFAULT 'Souvenir & Event Planning',
+  tagline TEXT DEFAULT 'Event Planning, Decoration, Catering Services and More',
   email TEXT NOT NULL DEFAULT 'Karmaabubakar00@gmail.com',
   phone TEXT NOT NULL DEFAULT '+234 816 847 1875',
   phone_alt TEXT DEFAULT '',
@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   facebook TEXT DEFAULT 'https://www.facebook.com/share/1EywyzXEQH/',
   address TEXT DEFAULT '',
   logo_url TEXT DEFAULT '/assets/logo.jpeg',
-  seo_title TEXT DEFAULT 'Karma Enterprise | Souvenir & Event Planning',
+  seo_title TEXT DEFAULT 'Karma Enterprise | Event Planning, Decoration, Catering Services and More',
   seo_description TEXT DEFAULT 'Premium event planning and management in Nigeria. Weddings, corporate events, birthday celebrations and more.',
   footer_copyright TEXT DEFAULT '© 2026 Karma Enterprise. All rights reserved.',
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -273,7 +273,7 @@ CREATE POLICY "Admin can delete media" ON storage.objects
 -- ============================================================
 
 INSERT INTO public.site_settings (business_name, tagline, email, phone, phone_alt, whatsapp, instagram, facebook)
-SELECT 'Karma Enterprise', 'Souvenir & Event Planning', 'Karmaabubakar00@gmail.com', '+234 816 847 1875', '', 'https://wa.me/2348168471875', 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv', 'https://www.facebook.com/share/1EywyzXEQH/'
+SELECT 'Karma Enterprise', 'Event Planning, Decoration, Catering Services and More', 'Karmaabubakar00@gmail.com', '+234 816 847 1875', '', 'https://wa.me/2348168471875', 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv', 'https://www.facebook.com/share/1EywyzXEQH/'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
 
 INSERT INTO public.homepage_content (hero_headline, hero_description)

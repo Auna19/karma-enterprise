@@ -62,7 +62,7 @@ export default function HeroSection() {
         <div className={styles.inner}>
           <div className={styles.eyebrow}>
             <span className={styles.eyebrowLine} />
-            <span>{settings?.tagline || 'Souvenir & Event Planning'}</span>
+            <span>{settings?.tagline || 'Event Planning, Decoration, Catering Services and More'}</span>
             <span className={styles.eyebrowLine} />
           </div>
 

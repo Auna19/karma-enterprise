@@ -38,7 +38,7 @@ export default function Footer() {
                 <img src={logoUrl} alt={settings?.business_name || 'Karma Enterprise'} className={styles.logo} />
                 <div>
                   <div className={styles.brandName}>{settings?.business_name || 'Karma Enterprise'}</div>
-                  <div className={styles.brandSub}>{settings?.tagline || 'Souvenir & Event Planning'}</div>
+                  <div className={styles.brandSub}>{settings?.tagline || 'Event Planning, Decoration, Catering Services and More'}</div>
                 </div>
               </div>
               <p className={styles.brandStmt}>
@@ -99,7 +99,7 @@ export default function Footer() {
           <div className={styles.bottomInner}>
             <span>{settings?.footer_copyright || `© ${new Date().getFullYear()} Karma Enterprise. All rights reserved.`}</span>
             <div className={styles.bottomRight}>
-              <span>Souvenir &amp; Event Planning · Nigeria</span>
+              <span>Event Planning, Decoration, Catering Services and More · Nigeria</span>
               <span className={styles.bottomSep}>·</span>
               <Link to="/admin/login" className={styles.adminLink}>
                 <Lock size={12} />

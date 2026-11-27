@@ -24,7 +24,7 @@ export function SiteContentProvider({ children }) {
   const [testimonials, setTestimonials] = useState([])
   const [settings, setSettings] = useState({
     business_name: 'Karma Enterprise',
-    tagline: 'Souvenir & Event Planning',
+    tagline: 'Event Planning, Decoration, Catering Services and More',
     email: CONTACT.email,
     phone: CONTACT.phone,
     phone_alt: CONTACT.phoneAlt,
