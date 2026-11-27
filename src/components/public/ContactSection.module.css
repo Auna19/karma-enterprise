@@ -1,0 +1,160 @@
+.contact {
+  background: var(--black-soft);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+}
+
+.headerSub {
+  color: var(--gray-200);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 80px;
+  }
+}
+
+/* Contact info */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.channels {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.channel {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  background: var(--black-card);
+  border-radius: 10px;
+  transition: all 200ms;
+}
+
+.channel:hover {
+  border-color: var(--border-gold);
+  background: rgba(201,168,76,0.06);
+}
+
+.channelIcon {
+  width: 40px;
+  height: 40px;
+  background: rgba(201,168,76,0.14);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.channelLabel {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.channelValue {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--gray-200);
+  font-weight: 300;
+}
+
+.whatsappBtn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Form */
+.formWrap {
+  background: var(--black-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 40px;
+}
+
+@media (max-width: 640px) {
+  .formWrap { padding: 24px 20px; }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 540px) {
+  .formGrid { grid-template-columns: 1fr; }
+}
+
+/* Success */
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: 60px 20px;
+}
+
+.successIcon {
+  width: 64px;
+  height: 64px;
+  background: rgba(201,168,76,0.1);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+
+.successState h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--white);
+  font-weight: 400;
+}
+
+.successState p {
+  max-width: 400px;
+  color: var(--gray-200);
+}

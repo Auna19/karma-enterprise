@@ -1,0 +1,192 @@
+.footer {
+  background: var(--black-soft);
+  border-top: 1px solid rgba(201,168,76,0.15);
+}
+
+.top {
+  padding: 80px 0 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.brandName {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--gold);
+}
+
+.brandSub {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gray-200);
+  margin-top: 2px;
+}
+
+.brandStmt {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--gray-200);
+  max-width: 320px;
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socialBtn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border-gold);
+  background: rgba(201,168,76,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  transition: all 200ms;
+  border-radius: 2px;
+}
+
+.socialBtn:hover {
+  border-color: var(--gold);
+  color: var(--btn-primary-text);
+  background: var(--gold);
+}
+
+/* Columns */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colHead {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.colLinks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.colLink {
+  font-size: 0.875rem;
+  color: var(--gray-200);
+  transition: color 150ms, padding-left 150ms;
+  display: block;
+}
+
+.colLink:hover {
+  color: var(--white);
+  padding-left: 6px;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--gray-200);
+  transition: color 150ms;
+}
+
+.contactItem:hover {
+  color: var(--gold);
+}
+
+.contactItem svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Bottom bar */
+.bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 0;
+}
+
+.bottomInner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--gray-200);
+}
+
+@media (min-width: 640px) {
+  .bottomInner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.bottomRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bottomSep {
+  opacity: 0.4;
+}
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gray-400);
+  transition: color 150ms;
+}
+
+.adminLink:hover {
+  color: var(--gold);
+}

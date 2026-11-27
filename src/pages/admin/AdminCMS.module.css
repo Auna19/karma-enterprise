@@ -1,0 +1,212 @@
+/* Shared admin CMS page styles */
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title { font-family: var(--font-serif); font-size: 2rem; color: var(--white); font-weight: 400; }
+.sub { font-size: 0.8rem; color: var(--gray-200); margin-top: 4px; }
+
+/* List */
+.list { display: flex; flex-direction: column; gap: 2px; }
+
+.listItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--black-card);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: border-color 150ms;
+}
+
+.listItem:hover { border-color: rgba(201,168,76,0.2); }
+
+.itemIcon { font-size: 1.5rem; flex-shrink: 0; }
+
+.itemInfo { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.itemTitle { font-size: 0.95rem; font-weight: 500; color: var(--white); }
+.itemDesc { font-size: 0.8rem; color: var(--gray-200); }
+
+.itemThumbnail {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.itemActions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+
+.iconBtn {
+  background: none;
+  color: var(--gray-200);
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid transparent;
+  transition: all 150ms;
+  border-radius: 2px;
+}
+
+.iconBtn:hover {
+  color: var(--gold);
+  border-color: rgba(201,168,76,0.3);
+  background: rgba(201,168,76,0.05);
+}
+
+.iconBtnDanger:hover {
+  color: #ef4444 !important;
+  border-color: rgba(239,68,68,0.3) !important;
+  background: rgba(239,68,68,0.05) !important;
+}
+
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 60px;
+  border: 1px dashed rgba(255,255,255,0.1);
+  text-align: center;
+  color: var(--gray-200);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modalCard {
+  background: var(--black-card);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 36px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.modalForm { display: flex; flex-direction: column; gap: 16px; }
+
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.checkLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--gray-200);
+  cursor: pointer;
+}
+
+.checkLabel input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--gold);
+}
+
+/* Image grid for portfolio */
+.imgGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.imgThumb {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.imgThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.imgThumbDel {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0,0,0,0.75);
+  color: #ef4444;
+  border: none;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+/* Upload area */
+.uploadArea {
+  border: 1px dashed rgba(201,168,76,0.3);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.uploadArea:hover {
+  border-color: var(--gold);
+  background: rgba(201,168,76,0.04);
+}
+
+.uploadArea input { display: none; }
+
+.uploadLabel {
+  font-size: 0.8rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.uploadSub {
+  font-size: 0.72rem;
+  color: var(--gray-200);
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 100px;
+}
+
+.badgeGreen { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.4); color: #10b981; }
+.badgeGray { background: rgba(107,114,128,0.1); border: 1px solid rgba(107,114,128,0.4); color: #9ca3af; }
