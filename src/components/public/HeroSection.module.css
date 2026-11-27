@@ -65,7 +65,7 @@
 
 @media (min-width: 900px) {
   .content {
-    padding-top: 152px;
+    padding-top: 184px;
   }
 }
 
@@ -91,7 +91,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-top: 12px;
+  margin-top: 20px;
   margin-bottom: 20px;
   font-size: 0.72rem;
   font-weight: 500;
