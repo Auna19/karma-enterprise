@@ -62,7 +62,7 @@ export const ASSETS = {
 export const CONTACT = {
   email: 'Karmaabubakar00@gmail.com',
   phone: '+234 816 847 1875',
-  phoneAlt: '+234 806 878 1629',
+  phoneAlt: '',
   whatsapp: 'https://wa.me/2348168471875',
   instagram: 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv',
   facebook: 'https://www.facebook.com/share/1EywyzXEQH/',

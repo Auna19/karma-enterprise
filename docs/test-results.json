@@ -298,12 +298,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4758,
+                      "duration": 5622,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:19.829Z",
+                      "startTime": "2026-11-27T21:39:54.426Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -319,14 +319,14 @@
                   "results": [
                     {
                       "workerIndex": 2,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2796,
+                      "duration": 3721,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:42.762Z",
+                      "startTime": "2026-11-27T21:40:19.554Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -344,12 +344,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 4147,
+                      "duration": 5808,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:01.401Z",
+                      "startTime": "2026-11-27T21:40:44.624Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -365,14 +365,14 @@
                   "results": [
                     {
                       "workerIndex": 6,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3101,
+                      "duration": 2726,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:26.012Z",
+                      "startTime": "2026-11-27T21:41:09.892Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -401,12 +401,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3823,
+                      "duration": 4261,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:19.887Z",
+                      "startTime": "2026-11-27T21:39:54.453Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -422,14 +422,14 @@
                   "results": [
                     {
                       "workerIndex": 3,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2512,
+                      "duration": 3276,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:44.321Z",
+                      "startTime": "2026-11-27T21:40:22.481Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -447,12 +447,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2846,
+                      "duration": 3421,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:02.353Z",
+                      "startTime": "2026-11-27T21:40:48.564Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -468,14 +468,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2576,
+                      "duration": 2565,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:29.316Z",
+                      "startTime": "2026-11-27T21:41:13.716Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -504,12 +504,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 8839,
+                      "duration": 8716,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:24.105Z",
+                      "startTime": "2026-11-27T21:39:59.254Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -525,14 +525,14 @@
                   "results": [
                     {
                       "workerIndex": 2,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 7406,
+                      "duration": 8211,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:45.881Z",
+                      "startTime": "2026-11-27T21:40:23.689Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -547,15 +547,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 7151,
+                      "duration": 7962,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:05.495Z",
+                      "startTime": "2026-11-27T21:40:50.958Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -571,14 +571,14 @@
                   "results": [
                     {
                       "workerIndex": 6,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 7287,
+                      "duration": 7693,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:29.552Z",
+                      "startTime": "2026-11-27T21:41:12.979Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -607,12 +607,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4658,
+                      "duration": 4506,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:24.854Z",
+                      "startTime": "2026-11-27T21:40:00.556Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -628,14 +628,14 @@
                   "results": [
                     {
                       "workerIndex": 3,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2902,
+                      "duration": 4699,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:47.487Z",
+                      "startTime": "2026-11-27T21:40:26.131Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -650,15 +650,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3614,
+                      "duration": 4117,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:05.859Z",
+                      "startTime": "2026-11-27T21:40:52.721Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -674,14 +674,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2538,
+                      "duration": 4255,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:32.260Z",
+                      "startTime": "2026-11-27T21:41:16.660Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -710,12 +710,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3681,
+                      "duration": 4401,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:29.556Z",
+                      "startTime": "2026-11-27T21:40:05.121Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -731,14 +731,14 @@
                   "results": [
                     {
                       "workerIndex": 3,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2676,
+                      "duration": 3784,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:50.420Z",
+                      "startTime": "2026-11-27T21:40:30.886Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -753,15 +753,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3809,
+                      "duration": 4400,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:09.500Z",
+                      "startTime": "2026-11-27T21:40:56.904Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -776,15 +776,15 @@
                   "projectName": "Small Phone",
                   "results": [
                     {
-                      "workerIndex": 7,
+                      "workerIndex": 6,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2461,
+                      "duration": 3643,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:34.851Z",
+                      "startTime": "2026-11-27T21:41:20.761Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -813,12 +813,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3361,
+                      "duration": 3641,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:32.996Z",
+                      "startTime": "2026-11-27T21:40:08.039Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -833,15 +833,15 @@
                   "projectName": "Tablet Chromium",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 2,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2603,
+                      "duration": 4432,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:53.130Z",
+                      "startTime": "2026-11-27T21:40:31.955Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -856,15 +856,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2921,
+                      "duration": 3709,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:12.681Z",
+                      "startTime": "2026-11-27T21:40:59.033Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -879,15 +879,15 @@
                   "projectName": "Small Phone",
                   "results": [
                     {
-                      "workerIndex": 6,
+                      "workerIndex": 7,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2576,
+                      "duration": 3152,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:36.884Z",
+                      "startTime": "2026-11-27T21:41:20.965Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -916,12 +916,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2873,
+                      "duration": 3265,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:33.304Z",
+                      "startTime": "2026-11-27T21:40:09.599Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -936,15 +936,15 @@
                   "projectName": "Tablet Chromium",
                   "results": [
                     {
-                      "workerIndex": 2,
+                      "workerIndex": 3,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2722,
+                      "duration": 5077,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:53.329Z",
+                      "startTime": "2026-11-27T21:40:34.769Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -959,15 +959,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2866,
+                      "duration": 2987,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:13.354Z",
+                      "startTime": "2026-11-27T21:41:01.392Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -983,14 +983,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2521,
+                      "duration": 2931,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:37.379Z",
+                      "startTime": "2026-11-27T21:41:24.271Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1016,15 +1016,15 @@
                   "projectName": "Desktop Chromium",
                   "results": [
                     {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2903,
+                      "duration": 3106,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:36.226Z",
+                      "startTime": "2026-11-27T21:40:11.733Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1039,15 +1039,15 @@
                   "projectName": "Tablet Chromium",
                   "results": [
                     {
-                      "workerIndex": 3,
+                      "workerIndex": 2,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2379,
+                      "duration": 4084,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:55.763Z",
+                      "startTime": "2026-11-27T21:40:36.465Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1062,15 +1062,15 @@
                   "projectName": "Mobile Chromium",
                   "results": [
                     {
-                      "workerIndex": 5,
-                      "parallelIndex": 0,
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 4237,
+                      "duration": 2977,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:15.655Z",
+                      "startTime": "2026-11-27T21:41:02.812Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1086,14 +1086,14 @@
                   "results": [
                     {
                       "workerIndex": 6,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3320,
+                      "duration": 3132,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:39.501Z",
+                      "startTime": "2026-11-27T21:41:24.627Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1103,7 +1103,7 @@
               ],
               "id": "616cc0f313d283bb66d2-9a9f35611a9533263fe2",
               "file": "e2e.spec.js",
-              "line": 170,
+              "line": 171,
               "column": 3
             }
           ]
@@ -1111,7 +1111,7 @@
         {
           "title": "Karma Enterprise — Admin Auth & Protection",
           "file": "e2e.spec.js",
-          "line": 188,
+          "line": 189,
           "column": 6,
           "specs": [
             {
@@ -1127,118 +1127,15 @@
                   "projectName": "Desktop Chromium",
                   "results": [
                     {
-                      "workerIndex": 1,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 3404,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-27T16:57:36.421Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "Tablet Chromium",
-                  "projectName": "Tablet Chromium",
-                  "results": [
-                    {
-                      "workerIndex": 2,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 2421,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-27T16:57:56.102Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "Mobile Chromium",
-                  "projectName": "Mobile Chromium",
-                  "results": [
-                    {
-                      "workerIndex": 4,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 3857,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-27T16:58:16.303Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                },
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "Small Phone",
-                  "projectName": "Small Phone",
-                  "results": [
-                    {
-                      "workerIndex": 7,
-                      "parallelIndex": 1,
-                      "status": "passed",
-                      "duration": 2438,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-11-27T16:58:39.942Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "616cc0f313d283bb66d2-e2d69858d26a55189b9c",
-              "file": "e2e.spec.js",
-              "line": 189,
-              "column": 3
-            },
-            {
-              "title": "TC-ADM-01: Unauthenticated access to /admin/dashboard redirects to /admin/login",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "Desktop Chromium",
-                  "projectName": "Desktop Chromium",
-                  "results": [
-                    {
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2221,
+                      "duration": 2814,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:39.174Z",
+                      "startTime": "2026-11-27T21:40:12.915Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1254,14 +1151,14 @@
                   "results": [
                     {
                       "workerIndex": 3,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1855,
+                      "duration": 2626,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:58.180Z",
+                      "startTime": "2026-11-27T21:40:39.972Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1279,12 +1176,12 @@
                       "workerIndex": 5,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3765,
+                      "duration": 2930,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:19.954Z",
+                      "startTime": "2026-11-27T21:41:04.478Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1300,14 +1197,14 @@
                   "results": [
                     {
                       "workerIndex": 7,
-                      "parallelIndex": 1,
+                      "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1829,
+                      "duration": 2706,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:42.421Z",
+                      "startTime": "2026-11-27T21:41:27.342Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1315,13 +1212,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "616cc0f313d283bb66d2-fe45359d61c5f46f3217",
+              "id": "616cc0f313d283bb66d2-e2d69858d26a55189b9c",
               "file": "e2e.spec.js",
-              "line": 198,
+              "line": 190,
               "column": 3
             },
             {
-              "title": "TC-ADM-02 & TC-ADM-04: Login validates empty inputs, toggles password, and switches to Forgot Password",
+              "title": "TC-ADM-01: Unauthenticated access to /admin/dashboard redirects to /admin/login",
               "ok": true,
               "tags": [],
               "tests": [
@@ -1336,12 +1233,12 @@
                       "workerIndex": 1,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 3086,
+                      "duration": 2604,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:39.868Z",
+                      "startTime": "2026-11-27T21:40:14.886Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1357,14 +1254,14 @@
                   "results": [
                     {
                       "workerIndex": 2,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2372,
+                      "duration": 2190,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:57:58.561Z",
+                      "startTime": "2026-11-27T21:40:40.612Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1382,12 +1279,12 @@
                       "workerIndex": 4,
                       "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 6846,
+                      "duration": 2506,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:20.214Z",
+                      "startTime": "2026-11-27T21:41:05.847Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1403,14 +1300,117 @@
                   "results": [
                     {
                       "workerIndex": 6,
-                      "parallelIndex": 0,
+                      "parallelIndex": 1,
                       "status": "passed",
-                      "duration": 2090,
+                      "duration": 2231,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-27T16:58:42.859Z",
+                      "startTime": "2026-11-27T21:41:27.826Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "616cc0f313d283bb66d2-fe45359d61c5f46f3217",
+              "file": "e2e.spec.js",
+              "line": 199,
+              "column": 3
+            },
+            {
+              "title": "TC-ADM-02 & TC-ADM-04: Login validates empty inputs, toggles password, and switches to Forgot Password",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Desktop Chromium",
+                  "projectName": "Desktop Chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4027,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T21:40:15.772Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Tablet Chromium",
+                  "projectName": "Tablet Chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T21:40:42.662Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Mobile Chromium",
+                  "projectName": "Mobile Chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4374,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T21:41:07.469Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                },
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "Small Phone",
+                  "projectName": "Small Phone",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 2852,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-27T21:41:30.143Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -1420,7 +1420,7 @@
               ],
               "id": "616cc0f313d283bb66d2-ae56bca50c7fc1ef6932",
               "file": "e2e.spec.js",
-              "line": 204,
+              "line": 205,
               "column": 3
             }
           ]
@@ -1430,8 +1430,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-27T16:57:18.160Z",
-    "duration": 86933.06,
+    "startTime": "2026-11-27T21:39:52.730Z",
+    "duration": 100605.33200000001,
     "expected": 44,
     "skipped": 0,
     "unexpected": 0,

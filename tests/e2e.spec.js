@@ -162,6 +162,7 @@ test.describe('Karma Enterprise — Public Website', () => {
     await expect(contact.locator('a[href="mailto:Karmaabubakar00@gmail.com"]')).toBeVisible()
     await expect(contact.locator('a[href="tel:+2348168471875"]')).toBeVisible()
     await expect(contact.getByText('+234 806 878 1629')).toHaveCount(0)
+    await expect(page.locator('footer').getByText('+234 806 878 1629')).toHaveCount(0)
     await expect(contact.locator('a[href="https://wa.me/2348168471875"]').first()).toHaveAttribute('target', '_blank')
     await expect(contact.locator('a[href*="instagram.com/karmaa_enterprise"]')).toHaveAttribute('target', '_blank')
     await expect(contact.locator('a[href*="facebook.com/share/1EywyzXEQH"]')).toHaveAttribute('target', '_blank')

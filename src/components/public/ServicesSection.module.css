@@ -147,7 +147,7 @@
   line-height: 1.7;
   color: var(--gray-200);
   flex: 1;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .cardCta {

@@ -17,7 +17,6 @@ export default function Footer() {
 
   const email = settings?.email || CONTACT.email
   const phone = settings?.phone || CONTACT.phone
-  const phoneAlt = settings?.phone_alt || CONTACT.phoneAlt
   const whatsapp = settings?.whatsapp || CONTACT.whatsapp
   const instagram = settings?.instagram || CONTACT.instagram
   const facebook = settings?.facebook || CONTACT.facebook
@@ -81,12 +80,6 @@ export default function Footer() {
                   <Phone size={15} />
                   <span>{phone}</span>
                 </a>
-                {phoneAlt && (
-                  <a href={`tel:${phoneAlt.replace(/\s+/g, '')}`} className={styles.contactItem}>
-                    <Phone size={15} />
-                    <span>{phoneAlt}</span>
-                  </a>
-                )}
                 <a href={`mailto:${email}`} className={styles.contactItem}>
                   <Mail size={15} />
                   <span>{email}</span>

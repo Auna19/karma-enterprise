@@ -70,10 +70,6 @@ export default function ServicesSection() {
                 </div>
                 <h4 className={styles.cardTitle}>{svc.title}</h4>
                 <p className={styles.cardDesc}>{svc.description}</p>
-                <a href="#contact" className={styles.cardCta}
-                  onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}>
-                  Enquire Now →
-                </a>
               </div>
             )
           })}

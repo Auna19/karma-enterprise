@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS public.site_settings (
   tagline TEXT DEFAULT 'Souvenir & Event Planning',
   email TEXT NOT NULL DEFAULT 'Karmaabubakar00@gmail.com',
   phone TEXT NOT NULL DEFAULT '+234 816 847 1875',
-  phone_alt TEXT DEFAULT '+234 806 878 1629',
+  phone_alt TEXT DEFAULT '',
   whatsapp TEXT DEFAULT 'https://wa.me/2348168471875',
   instagram TEXT DEFAULT 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv',
   facebook TEXT DEFAULT 'https://www.facebook.com/share/1EywyzXEQH/',
@@ -273,7 +273,7 @@ CREATE POLICY "Admin can delete media" ON storage.objects
 -- ============================================================
 
 INSERT INTO public.site_settings (business_name, tagline, email, phone, phone_alt, whatsapp, instagram, facebook)
-SELECT 'Karma Enterprise', 'Souvenir & Event Planning', 'Karmaabubakar00@gmail.com', '+234 816 847 1875', '+234 806 878 1629', 'https://wa.me/2348168471875', 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv', 'https://www.facebook.com/share/1EywyzXEQH/'
+SELECT 'Karma Enterprise', 'Souvenir & Event Planning', 'Karmaabubakar00@gmail.com', '+234 816 847 1875', '', 'https://wa.me/2348168471875', 'https://www.instagram.com/karmaa_enterprise?jplx=NDZvajRyNGl5czNv', 'https://www.facebook.com/share/1EywyzXEQH/'
 WHERE NOT EXISTS (SELECT 1 FROM public.site_settings);
 
 INSERT INTO public.homepage_content (hero_headline, hero_description)

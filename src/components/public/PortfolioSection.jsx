@@ -134,42 +134,24 @@ export default function PortfolioSection() {
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', fontWeight: 400 }}>Event Highlights</h3>
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+          <div className={styles.videoGrid}>
             {eventVideos.map(v => (
               <button
                 key={v.id}
                 onClick={() => setActiveVideo(v)}
-                style={{
-                  position: 'relative',
-                  aspectRatio: '16/9',
-                  overflow: 'hidden',
-                  background: 'var(--black-card)',
-                  border: '1px solid rgba(201,168,76,0.2)',
-                  padding: 0,
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                }}
+                className={styles.videoCard}
               >
                 <img
                   src={v.poster}
                   alt={v.title}
                   loading="lazy"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.7)' }}
+                  className={styles.videoPoster}
                 />
-                <div style={{
-                  position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
-                  alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '16px',
-                }}>
-                  <span style={{
-                    width: '52px', height: '52px', borderRadius: '50%',
-                    background: 'rgba(201,168,76,0.9)', color: 'var(--black)',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  }}>
+                <div className={styles.videoOverlay}>
+                  <span className={styles.videoPlayBtn}>
                     <Play size={22} fill="currentColor" />
                   </span>
-                  <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem', color: 'var(--white)' }}>
-                    {v.title}
-                  </span>
+                  <span className={styles.videoTitle}>{v.title}</span>
                 </div>
               </button>
             ))}

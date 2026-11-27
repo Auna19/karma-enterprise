@@ -295,3 +295,79 @@
 
 ### Notes
 - Added and verified the `Back to Website` navigation link on `/admin/login` returning to `/` across all 4 device viewports.
+
+---
+
+## Cycle 14 — Automated E2E Suite (Playwright)
+
+- **Date / Time:** 2026-11-27 22:24 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 17.86s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 44
+- **Passed:** 44
+- **Failed:** 0
+- **Duration:** 2.1m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified production build and all 44 E2E tests after adding responsive hover zoom, brightness, gold glow, and badge lift animations to the About Us images.
+
+---
+
+## Cycle 15 — Automated E2E Suite (Playwright)
+
+- **Date / Time:** 2026-11-27 22:30 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 14.86s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 44
+- **Passed:** 44
+- **Failed:** 0
+- **Duration:** 1.7m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified production build and all 44 E2E tests after removing `Enquire Now →` links from the 8 service cards in `ServicesSection.jsx`.
+
+---
+
+## Cycle 16 — Automated E2E Suite (Playwright)
+
+- **Date / Time:** 2026-11-27 22:37 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 20.14s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 44
+- **Passed:** 44
+- **Failed:** 0
+- **Duration:** 2.0m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified `+234 806 878 1629` is completely removed from both `#contact` and the footer `Contact Us` section across all 4 viewports.
+
+---
+
+## Cycle 17 — Automated E2E Suite (Playwright)
+
+- **Date / Time:** 2026-11-27 22:41 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 34.05s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 44
+- **Passed:** 44
+- **Failed:** 0
+- **Duration:** 1.7m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified production build and all 44 E2E tests after adding hover animations to Event Highlights video cards (`PortfolioSection`).
