@@ -63,6 +63,12 @@
   min-height: 100svh;
 }
 
+@media (min-width: 900px) {
+  .content {
+    padding-top: 152px;
+  }
+}
+
 .inner {
   max-width: 720px;
   margin-top: auto;
@@ -85,6 +91,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-top: 12px;
   margin-bottom: 20px;
   font-size: 0.72rem;
   font-weight: 500;

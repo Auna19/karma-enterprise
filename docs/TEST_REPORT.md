@@ -433,3 +433,22 @@
 
 ### Notes
 - Verified `Event Planning, Decoration, Catering Services and More` is visible in both the Navbar and Hero eyebrow below the fixed header (`ebRect.top >= navRect.bottom - 2` and `navTaglineVisible === true`) across all 5 viewports including `Laptop Chromium (1280×720)`.
+
+---
+
+## Cycle 21 — 5-Viewport Playwright E2E Suite
+
+- **Date / Time:** 2026-11-27 23:38 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 16.60s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Laptop Chromium (`1280×720`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 55
+- **Passed:** 55
+- **Failed:** 0
+- **Duration:** 2.7m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified desktop hero top spacing (`padding-top: 152px` at `900px+` and `margin-top: 12px` on `.eyebrow`) across all 5 viewports.
