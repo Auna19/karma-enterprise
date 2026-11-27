@@ -29,6 +29,18 @@
   aspect-ratio: 3/4;
   overflow: hidden;
   background: var(--black-card);
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 400ms ease,
+              box-shadow 400ms ease;
+}
+
+.imgPrimary:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-gold);
 }
 
 .imgSecondary {
@@ -39,8 +51,19 @@
   aspect-ratio: 4/5;
   z-index: 3;
   border: 3px solid var(--black-soft);
+  border-radius: 10px;
   overflow: hidden;
   background: var(--black-card);
+  cursor: pointer;
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 400ms ease,
+              box-shadow 400ms ease;
+}
+
+.imgSecondary:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
 }
 
 .slideImg {
@@ -52,7 +75,9 @@
   object-position: top center;
   opacity: 0;
   transform: scale(1.04);
-  transition: opacity 650ms cubic-bezier(0.4, 0, 0.2, 1), transform 2600ms ease-out;
+  transition: opacity 650ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 600ms cubic-bezier(0.4, 0, 0.2, 1),
+              filter 450ms ease;
 }
 
 .slideActive {
@@ -60,10 +85,11 @@
   transform: scale(1);
 }
 
-/* Zoom in and out on hover */
-.imageStack:hover .imgPrimary .slideActive,
-.imageStack:hover .imgSecondary .slideActive {
-  animation: ceoZoomPulse 2.4s ease-in-out infinite;
+/* Zoom in and out + brightness lift on hover */
+.imgPrimary:hover .slideActive,
+.imgSecondary:hover .slideActive {
+  filter: brightness(1.06);
+  animation: ceoZoomPulse 2.2s ease-in-out infinite;
 }
 
 @keyframes ceoZoomPulse {
@@ -78,7 +104,14 @@
   width: 50%;
   height: 50%;
   border: 2px solid var(--border-gold);
+  border-radius: 10px;
   z-index: 1;
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1), border-color 400ms ease;
+}
+
+.imageStack:hover .goldAccent {
+  transform: translate(-4px, -4px);
+  border-color: var(--gold);
 }
 
 @media (min-width: 768px) {

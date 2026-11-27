@@ -371,3 +371,22 @@
 
 ### Notes
 - Verified production build and all 44 E2E tests after adding hover animations to Event Highlights video cards (`PortfolioSection`).
+
+---
+
+## Cycle 18 — Automated E2E Suite (Playwright)
+
+- **Date / Time:** 2026-11-27 23:03 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 18.22s)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 44
+- **Passed:** 44
+- **Failed:** 0
+- **Duration:** 1.7m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified production build and all 44 E2E tests after enhancing hover lift, gold glow, brightness boost, accent frame shift, and zoom pulse on `CEOSection` images.
