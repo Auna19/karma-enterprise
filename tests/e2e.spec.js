@@ -17,15 +17,20 @@ test.describe('Karma Enterprise — Public Website', () => {
     // Ensure tagline is visible below the fixed navbar (not pushed up behind it on laptops/desktops)
     const eyebrowCheck = await page.evaluate(() => {
       const nav = document.querySelector('header')
-      const eyebrow = document.querySelector('#home span')
+      const eyebrow = document.querySelector('#home [class*="eyebrow"]')
+      const navLogoSub = document.querySelector('header a span:last-child')
       const navRect = nav.getBoundingClientRect()
       const ebRect = eyebrow.getBoundingClientRect()
+      const subRect = navLogoSub.getBoundingClientRect()
       return {
         text: eyebrow.textContent,
         belowNav: ebRect.top >= navRect.bottom - 2,
+        navTaglineVisible: subRect.width > 0 && subRect.height > 0 && subRect.right <= window.innerWidth,
       }
     })
+    expect(eyebrowCheck.text).toContain('Event Planning, Decoration, Catering Services and More')
     expect(eyebrowCheck.belowNav).toBe(true)
+    expect(eyebrowCheck.navTaglineVisible).toBe(true)
 
     // Ensure phone/WhatsApp chips and Scroll indicator are removed from #home hero
     const hero = page.locator('#home')

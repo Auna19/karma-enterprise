@@ -410,3 +410,26 @@
 ### Notes
 - Updated tagline to `Event Planning, Decoration, Catering Services and More` across `index.html`, `Navbar`, `HeroSection`, `Footer`, `SiteContentContext`, `AdminSettings`, and `supabase/schema.sql`.
 - Verified via Playwright (`ebRect.top >= navRect.bottom - 2`) and `1280×720` laptop visual inspection that the hero eyebrow and headline sit cleanly below the fixed navbar without clipping.
+
+---
+
+## Cycle 20 — 5-Viewport Playwright E2E Suite
+
+- **Date / Time:** 2026-11-27 23:27 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Browsers / Viewports:**
+  - Desktop Chromium (`1440×900`)
+  - Laptop Chromium (`1280×720`)
+  - Tablet Chromium (`768×1024`)
+  - Mobile Chromium (`Pixel 5`)
+  - Small Phone (`360×740`)
+- **Total Tests:** 55
+- **Passed:** 55
+- **Failed:** 0
+- **Duration:** 2.1m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified `Event Planning, Decoration, Catering Services and More` is visible in both the Navbar and Hero eyebrow below the fixed header (`ebRect.top >= navRect.bottom - 2` and `navTaglineVisible === true`) across all 5 viewports including `Laptop Chromium (1280×720)`.

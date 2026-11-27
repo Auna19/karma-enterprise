@@ -22,6 +22,10 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
     {
+      name: 'Laptop Chromium',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
+    },
+    {
       name: 'Tablet Chromium',
       use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 1024 } },
     },
