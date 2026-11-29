@@ -490,3 +490,24 @@
 
 ### Notes
 - Added `TC-PUB-03` verifying the **Event Packages** (`Basic`, `Premium`, `Luxury`) showcase in `#services`, pre-selection into `#contact`'s `Event Package` dropdown, and all 60 E2E tests passing across 5 viewports.
+
+---
+
+## Cycle 25 — 5-Viewport Playwright E2E Suite (with Enquiry Email Flow)
+
+- **Date / Time:** 2026-11-29 20:17 (WAT)
+- **Target URL:** `http://localhost:3000`
+- **Build Check:** `vite build` passed (1676 modules transformed, 21.49s)
+- **API Handler Check:** `api/send-enquiry-email.js` verified in Node (`405`, `400`, `200 { sent: true }`)
+- **Browsers / Viewports:** Desktop Chromium (`1440×900`), Laptop Chromium (`1280×720`), Tablet Chromium (`768×1024`), Mobile Chromium (`Pixel 5`), Small Phone (`360×740`)
+- **Total Tests:** 65
+- **Passed:** 65
+- **Failed:** 0
+- **Duration:** 4.8m
+- **Artifacts:**
+  - HTML Report: `docs/playwright-report/index.html`
+  - Raw JSON Results: `docs/test-results.json`
+
+### Notes
+- Verified `TC-PUB-12` (valid enquiry submission with `Basic`/`Premium`/`Luxury` package, payload verification to `/api/send-enquiry-email`, and `Enquiry Received!` confirmation state) across all 5 viewports.
+- Updated `submitEnquiry` to run Supabase insert and `/api/send-enquiry-email` in parallel via `Promise.allSettled`.

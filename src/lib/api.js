@@ -31,48 +31,50 @@ export async function updatePassword(newPassword) {
 
 // ─── Enquiries ──────────────────────────────────────
 export async function submitEnquiry(data) {
+  const dbPromise = supabase.from('enquiries').insert([{
+    full_name: data.fullName,
+    phone: data.phone,
+    email: data.email,
+    event_type: data.eventType,
+    event_package: data.eventPackage || null,
+    event_date: data.eventDate || null,
+    event_location: data.eventLocation,
+    guest_count: data.guestCount || null,
+    message: data.message,
+    status: 'new',
+  }])
+
+  const emailPromise = fetch('/api/send-enquiry-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+
+  const [dbRes, emailRes] = await Promise.allSettled([dbPromise, emailPromise])
+
   let dbSaved = false
   let dbError = null
-
-  try {
-    const { error } = await supabase.from('enquiries').insert([{
-      full_name: data.fullName,
-      phone: data.phone,
-      email: data.email,
-      event_type: data.eventType,
-      event_package: data.eventPackage || null,
-      event_date: data.eventDate || null,
-      event_location: data.eventLocation,
-      guest_count: data.guestCount || null,
-      message: data.message,
-      status: 'new',
-    }])
-    if (error) {
-      dbError = error
-    } else {
-      dbSaved = true
-    }
-  } catch (err) {
-    dbError = err
+  if (dbRes.status === 'fulfilled') {
+    if (dbRes.value.error) dbError = dbRes.value.error
+    else dbSaved = true
+  } else {
+    dbError = dbRes.reason
   }
 
   let emailSent = false
-  try {
-    const res = await fetch('/api/send-enquiry-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    })
-    if (res.ok) {
-      const json = await res.json().catch(() => ({}))
-      if (json.sent) emailSent = true
-    }
-  } catch (emailErr) {
-    console.warn('Email notification skipped or failed:', emailErr)
+  let emailError = null
+  if (emailRes.status === 'fulfilled') {
+    const res = emailRes.value
+    const json = await res.json().catch(() => ({}))
+    if (res.ok && json.sent) emailSent = true
+    else emailError = json.error || `HTTP ${res.status}`
+  } else {
+    emailError = emailRes.reason?.message || 'Network error'
   }
 
   if (!dbSaved && !emailSent) {
-    throw dbError || new Error('Could not submit enquiry')
+    console.error('Enquiry submission failed:', { dbError, emailError })
+    throw new Error(emailError || dbError?.message || 'Could not submit enquiry')
   }
 }
 

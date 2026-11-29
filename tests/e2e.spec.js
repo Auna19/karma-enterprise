@@ -219,6 +219,44 @@ test.describe('Karma Enterprise — Public Website', () => {
     await contact.getByRole('button', { name: /Submit Event Enquiry/i }).click()
     await expect(contact.getByText('Enter a valid email')).toBeVisible()
   })
+
+  test('TC-PUB-12: Valid enquiry submits payload to /api/send-enquiry-email and shows confirmation', async ({ page }) => {
+    let capturedPayload = null
+    await page.route('**/api/send-enquiry-email', async route => {
+      capturedPayload = route.request().postDataJSON()
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ sent: true, id: 'mock-resend-id' }),
+      })
+    })
+
+    await page.goto('/')
+    const contact = page.locator('#contact')
+    await contact.scrollIntoViewIfNeeded()
+
+    await contact.locator('input[name="fullName"]').fill('Amina Bello')
+    await contact.locator('input[name="phone"]').fill('+2348012345678')
+    await contact.locator('input[name="email"]').fill('amina@example.com')
+    await contact.locator('select[name="eventType"]').selectOption('Wedding')
+    await contact.locator('select[name="eventPackage"]').selectOption('Luxury')
+    await contact.locator('input[name="eventLocation"]').fill('Abuja')
+    await contact.locator('input[name="guestCount"]').fill('250')
+    await contact.locator('textarea[name="message"]').fill('Looking for full luxury wedding planning and decor.')
+
+    await contact.getByRole('button', { name: /Submit Event Enquiry/i }).click()
+
+    await expect(contact.getByRole('heading', { name: /Enquiry Received!/i })).toBeVisible({ timeout: 10000 })
+    expect(capturedPayload).toMatchObject({
+      fullName: 'Amina Bello',
+      phone: '+2348012345678',
+      email: 'amina@example.com',
+      eventType: 'Wedding',
+      eventPackage: 'Luxury',
+      eventLocation: 'Abuja',
+      guestCount: '250',
+    })
+  })
 })
 
 test.describe('Karma Enterprise — Admin Auth & Protection', () => {

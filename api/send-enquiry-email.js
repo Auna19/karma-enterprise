@@ -148,23 +148,40 @@ function buildEnquiryHtml(data) {
 </html>`
 }
 
+function cleanEnv(val) {
+  return String(val || '').trim().replace(/^["']|["']$/g, '')
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const { fullName, phone, email, eventType, message } = req.body || {}
+  let body = req.body
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body)
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON body' })
+    }
+  }
+  body = body || {}
+
+  const { fullName, phone, email, eventType, message } = body
   if (!fullName || !phone || !email || !eventType || !message) {
     return res.status(400).json({ error: 'Missing required enquiry fields' })
   }
 
-  const apiKey = process.env.RESEND_API_KEY
+  const apiKey = cleanEnv(process.env.RESEND_API_KEY)
   if (!apiKey) {
-    return res.status(200).json({ skipped: true, reason: 'RESEND_API_KEY not configured' })
+    return res.status(500).json({ error: 'RESEND_API_KEY not configured on server' })
   }
 
-  const toEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'Karmaabubakar00@gmail.com'
-  const fromEmail = process.env.RESEND_FROM_EMAIL || 'Karma Enterprise <onboarding@resend.dev>'
+  const toEmail = cleanEnv(process.env.ADMIN_NOTIFICATION_EMAIL) || 'Karmaabubakar00@gmail.com'
+  let fromEmail = cleanEnv(process.env.RESEND_FROM_EMAIL) || 'Karma Enterprise <onboarding@resend.dev>'
+  if (/@(gmail|yahoo|outlook|hotmail)\./i.test(fromEmail)) {
+    fromEmail = 'Karma Enterprise <onboarding@resend.dev>'
+  }
 
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -177,18 +194,18 @@ export default async function handler(req, res) {
         from: fromEmail,
         to: [toEmail],
         reply_to: email,
-        subject: `New ${eventType} Enquiry from ${fullName}${req.body.eventPackage ? ` (${req.body.eventPackage})` : ''}`,
-        html: buildEnquiryHtml(req.body),
+        subject: `New ${eventType} Enquiry from ${fullName}${body.eventPackage ? ` (${body.eventPackage})` : ''}`,
+        html: buildEnquiryHtml(body),
       }),
     })
 
     const result = await response.json()
     if (!response.ok) {
-      return res.status(502).json({ error: result?.message || 'Failed to send email' })
+      return res.status(502).json({ error: result?.message || 'Resend rejected the email request' })
     }
 
     return res.status(200).json({ sent: true, id: result.id })
   } catch (err) {
-    return res.status(500).json({ error: 'Unexpected email delivery error' })
+    return res.status(500).json({ error: err?.message || 'Unexpected email delivery error' })
   }
 }
