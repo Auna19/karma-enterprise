@@ -44,6 +44,17 @@ export async function submitEnquiry(data) {
     status: 'new',
   }])
   if (error) throw error
+
+  // Trigger branded HTML email notification via Vercel serverless route
+  try {
+    await fetch('/api/send-enquiry-email', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+  } catch (emailErr) {
+    console.warn('Email notification skipped or failed:', emailErr)
+  }
 }
 
 export async function getEnquiries({ status, search } = {}) {
