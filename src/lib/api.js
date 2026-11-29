@@ -31,29 +31,48 @@ export async function updatePassword(newPassword) {
 
 // ─── Enquiries ──────────────────────────────────────
 export async function submitEnquiry(data) {
-  const { error } = await supabase.from('enquiries').insert([{
-    full_name: data.fullName,
-    phone: data.phone,
-    email: data.email,
-    event_type: data.eventType,
-    event_package: data.eventPackage || null,
-    event_date: data.eventDate || null,
-    event_location: data.eventLocation,
-    guest_count: data.guestCount || null,
-    message: data.message,
-    status: 'new',
-  }])
-  if (error) throw error
+  let dbSaved = false
+  let dbError = null
 
-  // Trigger branded HTML email notification via Vercel serverless route
   try {
-    await fetch('/api/send-enquiry-email', {
+    const { error } = await supabase.from('enquiries').insert([{
+      full_name: data.fullName,
+      phone: data.phone,
+      email: data.email,
+      event_type: data.eventType,
+      event_package: data.eventPackage || null,
+      event_date: data.eventDate || null,
+      event_location: data.eventLocation,
+      guest_count: data.guestCount || null,
+      message: data.message,
+      status: 'new',
+    }])
+    if (error) {
+      dbError = error
+    } else {
+      dbSaved = true
+    }
+  } catch (err) {
+    dbError = err
+  }
+
+  let emailSent = false
+  try {
+    const res = await fetch('/api/send-enquiry-email', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     })
+    if (res.ok) {
+      const json = await res.json().catch(() => ({}))
+      if (json.sent) emailSent = true
+    }
   } catch (emailErr) {
     console.warn('Email notification skipped or failed:', emailErr)
+  }
+
+  if (!dbSaved && !emailSent) {
+    throw dbError || new Error('Could not submit enquiry')
   }
 }
 
