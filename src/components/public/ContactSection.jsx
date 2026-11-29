@@ -68,7 +68,8 @@ export default function ContactSection() {
       toast.success('Your enquiry has been submitted! We\'ll be in touch soon.')
     } catch (err) {
       console.error(err)
-      toast.error('Something went wrong. Please try WhatsApp or email us directly.')
+      const detail = err?.message ? ` (${err.message})` : ''
+      toast.error(`Something went wrong${detail}. Please try WhatsApp or email us directly.`)
     } finally {
       setLoading(false)
     }
