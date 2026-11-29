@@ -177,7 +177,7 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'RESEND_API_KEY not configured on server' })
   }
 
-  const toEmail = cleanEnv(process.env.ADMIN_NOTIFICATION_EMAIL) || 'Karmaabubakar00@gmail.com'
+  const toEmail = (cleanEnv(process.env.ADMIN_NOTIFICATION_EMAIL) || 'karmaabubakar00@gmail.com').toLowerCase()
   let fromEmail = cleanEnv(process.env.RESEND_FROM_EMAIL) || 'Karma Enterprise <onboarding@resend.dev>'
   if (/@(gmail|yahoo|outlook|hotmail)\./i.test(fromEmail)) {
     fromEmail = 'Karma Enterprise <onboarding@resend.dev>'
