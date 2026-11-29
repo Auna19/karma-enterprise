@@ -128,3 +128,48 @@ export const SERVICES = [
     category: 'coordination',
   },
 ]
+
+export const EVENT_PACKAGES = [
+  {
+    id: 'Basic',
+    tier: '01',
+    name: 'Basic',
+    subtitle: 'Essential Planning & Coordination',
+    description: 'Ideal for intimate gatherings and streamlined celebrations that need reliable structure and calm execution.',
+    features: [
+      'Event concept & timeline planning',
+      'Vendor coordination & scheduling',
+      'Essential venue setup oversight',
+      'On-day event supervision',
+    ],
+    featured: false,
+  },
+  {
+    id: 'Premium',
+    tier: '02',
+    name: 'Premium',
+    subtitle: 'Full Planning, Decor & Catering',
+    description: 'Designed for weddings, milestone birthdays, and corporate events seeking cohesive styling and seamless coordination.',
+    features: [
+      'Everything in Basic, plus full concept design',
+      'Custom floral & venue decoration styling',
+      'Catering & hospitality coordination',
+      'Dedicated full-day management team',
+    ],
+    featured: true,
+  },
+  {
+    id: 'Luxury',
+    tier: '03',
+    name: 'Luxury',
+    subtitle: 'Bespoke End-to-End Experience',
+    description: 'Crafted for grand celebrations and signature occasions with statement installations and white-glove care.',
+    features: [
+      'Everything in Premium, plus bespoke production',
+      'Architectural & grand floral installations',
+      'Curated bespoke guest souvenirs & gifting',
+      'Priority concierge & end-to-end direction',
+    ],
+    featured: false,
+  },
+]

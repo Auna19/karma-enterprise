@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Phone, Mail, MessageCircle, Instagram, Facebook } from 'lucide-react'
 import { CONTACT } from '../../lib/constants.js'
 import { submitEnquiry } from '../../lib/api.js'
@@ -11,8 +11,10 @@ const EVENT_TYPES = [
   'Private Party', 'Cultural Celebration', 'Other'
 ]
 
+const PACKAGE_TIERS = ['Basic', 'Premium', 'Luxury']
+
 const initForm = {
-  fullName: '', phone: '', email: '', eventType: '', eventDate: '',
+  fullName: '', phone: '', email: '', eventType: '', eventPackage: '', eventDate: '',
   eventLocation: '', guestCount: '', message: ''
 }
 
@@ -22,6 +24,18 @@ export default function ContactSection() {
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const { settings } = useSiteContent()
+
+  useEffect(() => {
+    function onSelectPackage(e) {
+      if (PACKAGE_TIERS.includes(e.detail)) {
+        setSubmitted(false)
+        setForm(f => ({ ...f, eventPackage: e.detail }))
+        setErrors(er => ({ ...er, eventPackage: '' }))
+      }
+    }
+    window.addEventListener('karma:selectPackage', onSelectPackage)
+    return () => window.removeEventListener('karma:selectPackage', onSelectPackage)
+  }, [])
 
   const email = settings?.email || CONTACT.email
   const phone = settings?.phone || CONTACT.phone
@@ -203,6 +217,20 @@ export default function ContactSection() {
                   </div>
 
                   <div className="form-group">
+                    <label className="form-label">Event Package</label>
+                    <select
+                      className="form-select"
+                      name="eventPackage" value={form.eventPackage}
+                      onChange={handleChange}
+                    >
+                      <option value="">Select package tier</option>
+                      {PACKAGE_TIERS.map(tier => (
+                        <option key={tier} value={tier}>{tier}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="form-group">
                     <label className="form-label">Preferred Date</label>
                     <input
                       className="form-input"
@@ -221,7 +249,7 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  <div className="form-group">
+                  <div className="form-group" style={{ gridColumn: '1/-1' }}>
                     <label className="form-label">Estimated Guests</label>
                     <input
                       className="form-input"

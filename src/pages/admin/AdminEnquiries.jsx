@@ -161,6 +161,7 @@ export default function AdminEnquiries() {
                 { label: 'Email', value: selected.email, href: `mailto:${selected.email}` },
                 { label: 'Phone', value: selected.phone, href: `tel:${selected.phone}` },
                 { label: 'Event Type', value: selected.event_type },
+                { label: 'Package Tier', value: selected.event_package || 'Not specified' },
                 { label: 'Event Date', value: selected.event_date || 'Not specified' },
                 { label: 'Location', value: selected.event_location || 'Not specified' },
                 { label: 'Guest Count', value: selected.guest_count || 'Not specified' },

@@ -112,6 +112,23 @@ test.describe('Karma Enterprise — Public Website', () => {
     await expect(html).toHaveAttribute('data-theme', 'dark')
   })
 
+  test('TC-PUB-03: Event Packages (Basic, Premium, Luxury) display in Services and pre-select in Contact form', async ({ page }) => {
+    await page.goto('/')
+    const services = page.locator('#services')
+    await services.scrollIntoViewIfNeeded()
+
+    for (const tier of ['Basic', 'Premium', 'Luxury']) {
+      await expect(services.getByRole('heading', { name: tier, exact: true })).toBeVisible()
+    }
+
+    await services.getByRole('button', { name: 'Select Premium' }).click()
+    const pkgSelect = page.locator('#contact select[name="eventPackage"]')
+    await expect(pkgSelect).toHaveValue('Premium')
+
+    const options = await pkgSelect.locator('option').allTextContents()
+    expect(options).toEqual(['Select package tier', 'Basic', 'Premium', 'Luxury'])
+  })
+
   test('TC-PUB-04: All eager/visible images load without broken links', async ({ page }) => {
     await page.goto('/')
     for (const y of [800, 1600, 2600, 3600, 4600, 5600]) {

@@ -36,6 +36,7 @@ export async function submitEnquiry(data) {
     phone: data.phone,
     email: data.email,
     event_type: data.eventType,
+    event_package: data.eventPackage || null,
     event_date: data.eventDate || null,
     event_location: data.eventLocation,
     guest_count: data.guestCount || null,

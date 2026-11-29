@@ -162,3 +162,134 @@
 .card:hover .cardCta {
   letter-spacing: 0.25em;
 }
+
+/* Event Packages */
+.packagesWrap {
+  margin-top: 88px;
+  padding-top: 72px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.packagesHead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+  align-items: end;
+}
+
+@media (min-width: 768px) {
+  .packagesHead {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+}
+
+.packagesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .packagesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.pkgCard {
+  background: var(--black-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.pkgCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.pkgFeatured {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.pkgTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pkgTier {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.pkgBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(201,168,76,0.16);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+}
+
+.pkgName {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  color: var(--white);
+  font-weight: 400;
+}
+
+.pkgSubtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0;
+}
+
+.pkgDesc {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--gray-200);
+  margin: 0;
+}
+
+.pkgList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pkgListItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--gray-200);
+  line-height: 1.5;
+}
+
+.pkgCheck {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}

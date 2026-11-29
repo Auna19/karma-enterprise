@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Heart, Building2, Cake, Gem, Sparkles, Gift, Wine, Landmark } from 'lucide-react'
-import { ASSETS } from '../../lib/constants.js'
+import { Heart, Building2, Cake, Gem, Sparkles, Gift, Wine, Landmark, Check } from 'lucide-react'
+import { ASSETS, EVENT_PACKAGES } from '../../lib/constants.js'
 import { useSiteContent } from '../../contexts/SiteContentContext.jsx'
 import styles from './ServicesSection.module.css'
 
@@ -73,6 +73,57 @@ export default function ServicesSection() {
               </div>
             )
           })}
+        </div>
+
+        {/* Event Packages Showcase */}
+        <div className={styles.packagesWrap}>
+          <div className={styles.packagesHead}>
+            <div>
+              <span className="section-label">Tailored Tiers</span>
+              <span className="gold-line" />
+              <h3>Event Packages</h3>
+            </div>
+            <p className={styles.headerSub}>
+              Choose a planning tier that matches the scale and vision of your celebration —
+              from streamlined coordination to bespoke luxury production.
+            </p>
+          </div>
+
+          <div className={styles.packagesGrid}>
+            {EVENT_PACKAGES.map((pkg) => (
+              <div
+                key={pkg.id}
+                className={`${styles.pkgCard} ${pkg.featured ? styles.pkgFeatured : ''}`}
+              >
+                <div className={styles.pkgTop}>
+                  <span className={styles.pkgTier}>{pkg.tier}</span>
+                  {pkg.featured && <span className={styles.pkgBadge}>Most Popular</span>}
+                </div>
+                <h4 className={styles.pkgName}>{pkg.name}</h4>
+                <p className={styles.pkgSubtitle}>{pkg.subtitle}</p>
+                <p className={styles.pkgDesc}>{pkg.description}</p>
+                <ul className={styles.pkgList}>
+                  {pkg.features.map((feat) => (
+                    <li key={feat} className={styles.pkgListItem}>
+                      <Check size={15} className={styles.pkgCheck} />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className={pkg.featured ? 'btn-primary' : 'btn-outline'}
+                  style={{ width: '100%', justifyContent: 'center', marginTop: 'auto' }}
+                  onClick={() => {
+                    window.dispatchEvent(new CustomEvent('karma:selectPackage', { detail: pkg.name }))
+                    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                >
+                  Select {pkg.name}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

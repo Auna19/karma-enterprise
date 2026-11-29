@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS public.enquiries (
   phone TEXT NOT NULL,
   email TEXT NOT NULL,
   event_type TEXT NOT NULL,
+  event_package TEXT DEFAULT '',
   event_date DATE,
   event_location TEXT,
   guest_count INTEGER,
