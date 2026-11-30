@@ -6,7 +6,7 @@
 ## 1. Overview & Objectives
 
 **Product Name:** Karma Enterprise Web Platform & Content Management System (CMS)  
-**Business:** Karma Enterprise — Souvenir & Event Planning (Nigeria)  
+**Business:** Karma Enterprise — Event Planning, Decoration, Catering Services and More (Nigeria)  
 **Primary Contact Email:** `Karmaabubakar00@gmail.com`  
 **Phone / WhatsApp:** `+234 816 847 1875`  
 **Social Channels:**
@@ -36,21 +36,21 @@
 ## 3. Public Website Requirements
 
 ### 3.1 Navigation (`Navbar`)
-- Official Karma Enterprise logo and tagline (`Souvenir & Event Planning`).
+- Official Karma Enterprise logo and tagline (`Event Planning, Decoration, Catering Services and More`).
 - Links: `Home`, `About`, `Services`, `Portfolio`, `Contact`.
 - Dark/Light theme toggle button (`Sun` / `Moon`).
 - Prominent `Plan Your Event` CTA button (visible on desktop `900px+`, and inside the mobile drawer below `900px`).
 - Transparent over hero, transitioning to blurred theme-aware surface on scroll; accessible mobile drawer menu.
 
 ### 3.2 Hero Section (`HeroSection`)
-- Full-viewport (`100svh`) hero backed by supplied event photography (or CMS-configured hero video/image) with a directional dark scrim for high text contrast.
+- Full-viewport (`100svh`) hero backed by supplied event photography (or CMS-configured hero video/image) with a directional dark scrim for high text contrast and desktop top spacing (`padding-top: 184px` at `900px+`) so the tagline sits cleanly below the navbar.
 - Headline (`Every Moment Deserves to Be Extraordinary`), supporting copy, and `Explore Our Work` + `Plan Your Event` CTAs (full-width stacked on small mobile screens).
 
 ### 3.3 About Section (`AboutSection`)
-- Editorial two-column layout combining supplied event photography with brand narrative and core pillars (`Creative Vision`, `Meticulous Planning`, `Flawless Execution`).
+- Editorial two-column layout combining supplied event photography (with interactive hover zoom, gold glow, and stat badge lift) with brand narrative and core pillars (`Creative Vision`, `Meticulous Planning`, `Flawless Execution`).
 - Editable headline and description via CMS (`homepage_content`).
 
-### 3.4 Services Section (`ServicesSection`)
+### 3.4 Services & Event Packages (`ServicesSection`)
 - Showcases Karma Enterprise's 8 offerings with crisp gold `lucide-react` SVG icons:
   1. Wedding Planning
   2. Corporate Events
@@ -61,16 +61,17 @@
   7. Private Parties
   8. Venue Coordination
 - Managed via CMS (`services` table: publish/unpublish, sort order, edit/delete).
+- **Event Packages:** 3-column editorial tier showcase (**Basic**, **Premium · Most Popular**, **Luxury**) with `Select Basic` / `Select Premium` / `Select Luxury` CTAs that pre-select the chosen tier in the Contact enquiry form.
 
 ### 3.5 Portfolio & Video Highlights (`PortfolioSection`)
 - Category-filterable gallery displaying all **23** supplied event photographs.
 - Fullscreen lightbox viewer (`yet-another-react-lightbox`).
-- **Event Highlights (Video):** Grid of all **11** supplied event videos (`/assets/videos/event-video-1.mp4`–`11.mp4`) with poster thumbnails and modal video player (user-initiated playback, no loud autoplay).
+- **Event Highlights (Video):** Grid of all **11** supplied event videos (`/assets/videos/event-video-1.mp4`–`11.mp4`) with interactive hover animations (card lift, poster zoom, gold glow, play button pulse) and modal video player (user-initiated playback, no loud autoplay).
 - Syncs with published `portfolio` records from Supabase when populated.
 
 ### 3.6 Meet the CEO Section (`CEOSection`)
 - Heading: **Meet the CEO**.
-- Animated dual-frame photo showcase cycling swiftly through all **5** supplied CEO photographs (`ceo-main.jpg`, `ceo-seated.jpg`, `ceo-formal.jpg`, `ceo-casual.jpg`, `ceo-extra.jpg`) with smooth crossfade and continuous zoom-in/zoom-out pulse on hover.
+- Animated dual-frame photo showcase cycling swiftly through all **5** supplied CEO photographs (`ceo-main.jpg`, `ceo-seated.jpg`, `ceo-formal.jpg`, `ceo-casual.jpg`, `ceo-extra.jpg`) with smooth crossfade, hover lift, gold glow, and continuous zoom pulse.
 - Displays CEO quote, introduction/biography, and direct WhatsApp/Instagram CTAs.
 - Editable and toggleable (`visible`) via Admin CMS (`ceo_profile`).
 
@@ -82,11 +83,11 @@
 
 ### 3.9 Contact & Event Enquiry (`ContactSection`)
 - Direct channels: Clickable **Call Us** (`+234 816 847 1875`), **Email Us** (`mailto:Karmaabubakar00@gmail.com`), **WhatsApp** (`https://wa.me/2348168471875`), **Instagram**, and **Facebook**.
-- Validated enquiry form with Dark/Light `color-scheme` support for the native date picker calendar icon, collecting Full Name, Phone Number, Email, Event Type, Preferred Date, Location, Estimated Guests, and Message.
-- Submits directly to Supabase `enquiries` table with loading and confirmation states.
+- Validated enquiry form with Dark/Light `color-scheme` support for the native date picker calendar icon, collecting Full Name, Phone Number, Email, Event Type, **Event Package** (`Basic`, `Premium`, `Luxury`), Preferred Date, Location, Estimated Guests, and Message.
+- Runs Supabase `enquiries` storage and branded HTML email notification (`/api/send-enquiry-email` via Resend) in parallel (`Promise.allSettled`).
 
 ### 3.10 Footer (`Footer`)
-- Official logo, short brand statement, navigation links, contact details, social links, copyright text, and a discreet **Admin Login** link (`/admin/login`) in the bottom bar.
+- Official logo, tagline, short brand statement, navigation links, single Call Us contact details, social links, copyright text, and a discreet **Admin Login** link (`/admin/login`) in the bottom bar.
 
 ---
 
@@ -94,7 +95,7 @@
 
 ### 4.1 Authentication & Security
 - **Routes:**
-  - `/admin/login` — Email/password sign-in (`autoComplete="off"` / `new-password` to prevent browser-saved credential autofill), show/hide password toggle, error feedback, and forgot-password email flow.
+  - `/admin/login` — Email/password sign-in (`autoComplete="off"` / `new-password` to prevent browser-saved credential autofill), **Back to Website** link (`← Back to Website`), show/hide password toggle, error feedback, and forgot-password email flow.
   - `/admin/reset-password` — Password update flow after clicking email reset link.
   - `/admin/*` — Protected by `ProtectedRoute` checking active Supabase Auth session.
 - **Database Security (RLS):**

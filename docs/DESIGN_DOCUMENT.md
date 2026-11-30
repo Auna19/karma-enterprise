@@ -52,9 +52,13 @@ Because the Hero sits over full-bleed event photography (`event-hero-1.jpeg`), i
   - Desktop (`1024px+`): `120px`
   - Tablet (`640px–1023px`): `84px`
   - Mobile (`<640px`): `64px`
-- **Motion:**
-  - Hero background subtle zoom (`slowZoom`, 20s alternate).
-  - CEO dual-frame slideshow crossfading every `2.6s` across 5 CEO portraits, with continuous smooth zoom pulse (`ceoZoomPulse`, `1.0` ↔ `1.09`) on hover.
+- **Motion & Interactive Hover Responses:**
+  - Hero background subtle zoom (`slowZoom`, 20s alternate) and desktop `padding-top: 184px` (`900px+`) so the tagline sits comfortably below the fixed header.
+  - **About Us** images respond on hover with smooth scale (`1.06` / `1.05`), brightness boost, gold border/shadow glow, and stat badge lift.
+  - **Meet the CEO** dual-frame slideshow crossfading every `2.6s` across 5 CEO portraits, with hover lift, gold glow, accent frame shift, and continuous zoom pulse (`ceoZoomPulse`, `1.0` ↔ `1.09`).
+  - **Event Highlights** video cards respond on hover with card lift (`-4px`), poster zoom (`1.07`), play button pulse (`1.14` + gold glow), and title highlight.
+  - **Event Packages** 3-column tier showcase (`01 Basic`, `02 Premium · Most Popular`, `03 Luxury`) with gold-highlighted featured tier.
+  - **Email Template (`api/send-enquiry-email.js`):** Dark `#0A0A0F` / `#16161E` HTML email card with `#C9A84C` gold accents, structured enquiry table, and direct Email/WhatsApp reply buttons.
   - Respects `@media (prefers-reduced-motion: reduce)` globally.
 
 ---

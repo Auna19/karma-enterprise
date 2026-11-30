@@ -34,7 +34,10 @@ This Test Plan defines the testing strategy, scope, environments, tools, and pas
 - **Backend:** Supabase (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)
 - **Browsers / Viewports:**
   - Desktop Chromium (`1440×900`)
-  - Mobile Chromium (`390×844`)
+  - Laptop Chromium (`1280×720`)
+  - Tablet Chromium (`768×1024`)
+  - Mobile Chromium (`Pixel 5`)
+  - Small Phone (`360×740`)
 - **Reporting:**
   - HTML Report: `docs/playwright-report/`
   - Markdown Cycle Report: `docs/TEST_REPORT.md` (updated after every test cycle)

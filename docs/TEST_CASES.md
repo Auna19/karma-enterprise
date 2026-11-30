@@ -4,9 +4,9 @@
 
 | ID | Title | Preconditions | Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
-| TC-PUB-01 | Homepage loads with brand identity | Server running at `/` | 1. Navigate to `/` | Page title includes `Karma Enterprise`; hero headline, `Explore Our Work`, and `Plan Your Event` buttons are visible; logo image loads (`naturalWidth > 0`). | Critical |
-| TC-PUB-02 | Desktop navigation links scroll to sections | Viewport `1440×900` | 1. Click `About`, `Services`, `Portfolio`, `Contact` in navbar | Page scrolls smoothly to `#about`, `#services`, `#portfolio`, `#contact`. | High |
-| TC-PUB-03 | Mobile navigation drawer works | Viewport `390×844` | 1. Click hamburger menu button<br>2. Click `Services` | Mobile menu opens; clicking `Services` closes menu and scrolls to `#services`. | High |
+| TC-PUB-01 | Homepage loads with brand identity, hero CTAs, and tagline below fixed navbar | Server running at `/` | 1. Navigate to `/` | Page title includes `Karma Enterprise`; tagline visible below navbar (`ebRect.top >= navRect.bottom - 2`); hero `Plan Your Event` button fits viewport without truncation; no horizontal overflow. | Critical |
+| TC-PUB-02 | Light mode and dark mode toggle works with visible icons & date picker | Viewport `1440×900` / Mobile | 1. Verify `data-theme="dark"` & `color-scheme: dark` on date input<br>2. Click theme toggle button | Switches to `data-theme="light"` with `color-scheme: light` and high-contrast background; service SVG icons remain visible in both modes. | High |
+| TC-PUB-03 | Event Packages (`Basic`, `Premium`, `Luxury`) display and pre-select in Contact form | At `#services` | 1. Verify `Basic`, `Premium`, `Luxury` cards<br>2. Click `Select Premium` | Scrolls to `#contact` and pre-selects `Premium` in `select[name="eventPackage"]`. | High |
 
 ---
 
@@ -29,7 +29,7 @@
 | TC-PUB-09 | Contact links reflect official business details | At `#contact` & Footer | 1. Inspect email, phone, WhatsApp, Instagram, Facebook links | Email link is `mailto:Karmaabubakar00@gmail.com`; phone is `tel:+2348168471875`; WhatsApp is `https://wa.me/2348168471875`; social links open in new tab (`target="_blank"`). | Critical |
 | TC-PUB-10 | Enquiry form validates required fields | At `#contact` | 1. Submit empty form | Validation errors appear for Full Name, Phone Number, Email, Event Type, and Message; form is not submitted. | Critical |
 | TC-PUB-11 | Enquiry form validates invalid email format | At `#contact` | 1. Enter `invalid-email` in Email<br>2. Submit form | Error `Enter a valid email` is displayed. | High |
-| TC-PUB-12 | Valid enquiry submits to Supabase | Supabase configured & `schema.sql` applied | 1. Fill all required fields<br>2. Click `Submit Event Enquiry` | Loading spinner appears, then `Enquiry Received!` confirmation is shown and record is stored in `enquiries`. | Critical |
+| TC-PUB-12 | Valid enquiry submits to `/api/send-enquiry-email` & Supabase | At `#contact` | 1. Fill all required fields + select `Luxury` package<br>2. Click `Submit Event Enquiry` | Sends JSON payload (`eventPackage: 'Luxury'`), displays `Enquiry Received!` confirmation, and triggers HTML email notification. | Critical |
 
 ---
 
@@ -37,6 +37,7 @@
 
 | ID | Title | Preconditions | Steps | Expected Result | Priority |
 |---|---|---|---|---|---|
+| TC-ADM-00 | Footer Admin Login link navigates to `/admin/login` | At `/` | 1. Scroll to footer<br>2. Click `Admin Login` | Navigates to `/admin/login`. | High |
 | TC-ADM-01 | Unauthenticated user cannot access `/admin/dashboard` | Not signed in | 1. Navigate directly to `/admin/dashboard` | User is redirected to `/admin/login`. | Critical |
 | TC-ADM-02 | Admin login validates empty fields | At `/admin/login` | 1. Click `Sign In` with empty inputs | `Email is required` and `Password is required` errors are shown. | High |
 | TC-ADM-03 | Invalid credentials are rejected | At `/admin/login` | 1. Enter wrong email/password<br>2. Click `Sign In` | Error `Invalid email or password. Please try again.` is displayed; user remains on `/admin/login`. | Critical |
