@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import { signOut } from '../lib/api.js'
 import { useAuth } from '../contexts/AuthContext.jsx'
+import toast from 'react-hot-toast'
 import {
   LayoutDashboard, MessageSquare, Briefcase, Image, User, Home,
   Star, FolderOpen, Settings, LogOut, Menu, X, ChevronRight
@@ -23,12 +24,32 @@ const navItems = [
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [showSignOutModal, setShowSignOutModal] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
   const { user } = useAuth()
   const navigate = useNavigate()
 
+  useEffect(() => {
+    if (!showSignOutModal) return
+    function onKeyDown(e) {
+      if (e.key === 'Escape' && !signingOut) setShowSignOutModal(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [showSignOutModal, signingOut])
+
   async function handleSignOut() {
-    await signOut()
-    navigate('/admin/login')
+    setSigningOut(true)
+    try {
+      await signOut()
+      setShowSignOutModal(false)
+      toast.success('Signed out successfully.')
+      navigate('/admin/login')
+    } catch (err) {
+      toast.error('Could not sign out. Please try again.')
+    } finally {
+      setSigningOut(false)
+    }
   }
 
   return (
@@ -65,7 +86,7 @@ export default function AdminLayout() {
               <div className={styles.userRole}>Administrator</div>
             </div>
           </div>
-          <button className={styles.signOutBtn} onClick={handleSignOut}>
+          <button className={styles.signOutBtn} onClick={() => setShowSignOutModal(true)}>
             <LogOut size={16} />
             Sign Out
           </button>
@@ -94,6 +115,45 @@ export default function AdminLayout() {
           <Outlet />
         </div>
       </div>
+
+      {/* Sign Out Confirmation Modal */}
+      {showSignOutModal && (
+        <div
+          className={styles.modalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="signout-modal-title"
+          onClick={() => !signingOut && setShowSignOutModal(false)}
+        >
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalIcon}>
+              <LogOut size={22} />
+            </div>
+            <h2 id="signout-modal-title" className={styles.modalTitle}>Sign Out</h2>
+            <p className={styles.modalDesc}>
+              Are you sure you want to sign out of the Karma Enterprise admin dashboard?
+            </p>
+            <div className={styles.modalActions}>
+              <button
+                type="button"
+                className={styles.modalCancelBtn}
+                onClick={() => setShowSignOutModal(false)}
+                disabled={signingOut}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className={styles.modalConfirmBtn}
+                onClick={handleSignOut}
+                disabled={signingOut}
+              >
+                {signingOut ? 'Signing Out...' : 'Yes, Sign Out'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
