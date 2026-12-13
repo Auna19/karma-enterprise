@@ -38,6 +38,7 @@ export const ASSETS = {
     decor9: '/assets/images/event-decor-9.jpeg',
     decor10: '/assets/images/event-decor-10.jpeg',
     decor11: '/assets/images/event-decor-11.jpeg',
+    decor12: '/assets/images/event-decor-12.webp',
   },
 
   // Videos
@@ -56,6 +57,11 @@ export const ASSETS = {
     v9: '/assets/videos/event-video-9.mp4',
     v10: '/assets/videos/event-video-10.mp4',
     v11: '/assets/videos/event-video-11.mp4',
+    v12: '/assets/videos/event-video-12.mp4',
+    v13: '/assets/videos/event-video-13.mp4',
+    v14: '/assets/videos/event-video-14.mp4',
+    v15: '/assets/videos/event-video-15.mp4',
+    v16: '/assets/videos/event-video-16.mp4',
   }
 }
 

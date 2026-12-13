@@ -30,6 +30,7 @@ const defaultPortfolio = [
   { id: 21, src: ASSETS.events.decor9,  cat: 'Weddings & Receptions', title: 'Ceremonial Walkway',      desc: 'Elegant aisle and floral framing for memorable entrances' },
   { id: 22, src: ASSETS.events.decor10, cat: 'Grand Events',          title: 'Bespoke Event Styling',   desc: 'Thoughtfully styled celebration space with custom details' },
   { id: 23, src: ASSETS.events.decor11, cat: 'Arabic Theme',          title: 'Golden Lantern Showcase', desc: 'Richly detailed cultural event decor with warm illumination' },
+  { id: 24, src: ASSETS.events.decor12, cat: 'Grand Events',          title: 'Signature Event Decor',   desc: 'Refined celebration setup curated by Karma Enterprise' },
 ]
 
 const eventVideos = [
@@ -44,6 +45,11 @@ const eventVideos = [
   { id: 'v9',  src: ASSETS.videos.v9,  poster: ASSETS.events.arabic4, title: 'Event Highlight 09' },
   { id: 'v10', src: ASSETS.videos.v10, poster: ASSETS.events.decor4,  title: 'Event Highlight 10' },
   { id: 'v11', src: ASSETS.videos.v11, poster: ASSETS.events.arabic6, title: 'Event Highlight 11' },
+  { id: 'v12', src: ASSETS.videos.v12, poster: ASSETS.events.decor12, title: 'Event Highlight 12' },
+  { id: 'v13', src: ASSETS.videos.v13, poster: ASSETS.events.decor2,  title: 'Event Highlight 13' },
+  { id: 'v14', src: ASSETS.videos.v14, poster: ASSETS.events.decor5,  title: 'Event Highlight 14' },
+  { id: 'v15', src: ASSETS.videos.v15, poster: ASSETS.events.decor7,  title: 'Event Highlight 15' },
+  { id: 'v16', src: ASSETS.videos.v16, poster: ASSETS.events.decor9,  title: 'Event Highlight 16' },
 ]
 
 export default function PortfolioSection() {
