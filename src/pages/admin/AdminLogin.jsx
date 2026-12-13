@@ -25,6 +25,7 @@ export default function AdminLogin() {
     setLoading(true)
     try {
       await signIn(email, password)
+      toast.success('Signed in successfully! Welcome back.')
       navigate('/admin/dashboard')
     } catch (err) {
       setErrors({ auth: 'Invalid email or password. Please try again.' })
