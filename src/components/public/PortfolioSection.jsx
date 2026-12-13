@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useRef, useEffect } from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import 'yet-another-react-lightbox/styles.css'
 import { Play, X } from 'lucide-react'
@@ -56,7 +56,30 @@ export default function PortfolioSection() {
   const [filter, setFilter] = useState('All')
   const [lightboxIdx, setLightboxIdx] = useState(-1)
   const [activeVideo, setActiveVideo] = useState(null)
+  const [videoLoading, setVideoLoading] = useState(false)
+  const prefetchedVideos = useRef(new Set())
   const { portfolio: cmsPortfolio, settings } = useSiteContent()
+
+  const prefetchVideo = useCallback((src) => {
+    if (!src || prefetchedVideos.current.has(src)) return
+    prefetchedVideos.current.add(src)
+    // Warm up the browser cache with the initial byte range so playback starts immediately on click
+    fetch(src, { headers: { Range: 'bytes=0-524287' } }).catch(() => {})
+  }, [])
+
+  const openVideo = useCallback((video) => {
+    setVideoLoading(true)
+    setActiveVideo(video)
+  }, [])
+
+  useEffect(() => {
+    if (!activeVideo) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveVideo(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeVideo])
 
   const portfolio = useMemo(() => {
     if (cmsPortfolio && cmsPortfolio.length > 0) {
@@ -144,7 +167,10 @@ export default function PortfolioSection() {
             {eventVideos.map(v => (
               <button
                 key={v.id}
-                onClick={() => setActiveVideo(v)}
+                onClick={() => openVideo(v)}
+                onMouseEnter={() => prefetchVideo(v.src)}
+                onFocus={() => prefetchVideo(v.src)}
+                onTouchStart={() => prefetchVideo(v.src)}
                 className={styles.videoCard}
               >
                 <img
@@ -206,13 +232,33 @@ export default function PortfolioSection() {
               <X size={24} />
             </button>
             <video
+              key={activeVideo.src}
               src={activeVideo.src}
               poster={activeVideo.poster}
               controls
               autoPlay
               playsInline
+              preload="auto"
+              onLoadedData={() => setVideoLoading(false)}
+              onCanPlay={() => setVideoLoading(false)}
+              onPlaying={() => setVideoLoading(false)}
+              onWaiting={() => setVideoLoading(true)}
               style={{ width: '100%', maxHeight: '75vh', display: 'block' }}
             />
+            {videoLoading && (
+              <div
+                style={{
+                  position: 'absolute', inset: 0, pointerEvents: 'none',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px',
+                  background: 'rgba(10,10,15,0.45)',
+                }}
+              >
+                <div className="spinner" style={{ width: '34px', height: '34px' }} />
+                <span style={{ fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--gold)' }}>
+                  Loading video...
+                </span>
+              </div>
+            )}
           </div>
         </div>
       )}
