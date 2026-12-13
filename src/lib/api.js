@@ -1,4 +1,5 @@
 import { supabase } from './supabase.js'
+import { optimizeMediaFile } from './mediaOptimizer.js'
 
 // ─── Auth ───────────────────────────────────────────
 export async function signIn(email, password) {
@@ -220,21 +221,27 @@ export async function updateSiteSettings(settings) {
 }
 
 // ─── Media Library ──────────────────────────────────
-export async function uploadMedia(file, bucket = 'media') {
-  const ext = file.name.split('.').pop()
+export async function uploadMedia(file, bucket = 'media', { onProgress, onOptimized } = {}) {
+  const { file: optimizedFile, originalSize, optimizedSize, wasOptimized } = await optimizeMediaFile(file, { onProgress })
+  if (onOptimized) {
+    onOptimized({ originalSize, optimizedSize, wasOptimized, file: optimizedFile })
+  }
+
+  const ext = optimizedFile.name.split('.').pop()
   const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`
-  const { data, error } = await supabase.storage.from(bucket).upload(fileName, file, {
+  const { data, error } = await supabase.storage.from(bucket).upload(fileName, optimizedFile, {
     cacheControl: '3600',
+    contentType: optimizedFile.type || undefined,
     upsert: false,
   })
   if (error) throw error
   const { data: { publicUrl } } = supabase.storage.from(bucket).getPublicUrl(data.path)
   const { error: dbError } = await supabase.from('media_library').insert([{
-    filename: file.name,
+    filename: optimizedFile.name,
     storage_path: data.path,
     url: publicUrl,
-    mime_type: file.type,
-    size_bytes: file.size,
+    mime_type: optimizedFile.type,
+    size_bytes: optimizedFile.size,
   }])
   if (dbError) throw dbError
   return publicUrl

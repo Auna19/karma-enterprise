@@ -33,7 +33,8 @@ export default function AdminCEO() {
     try {
       const url = await uploadMedia(file)
       setForm(f => ({ ...f, photo_url: url }))
-    } catch { toast.error('Photo upload failed') }
+      toast.success('Photo optimized & uploaded')
+    } catch (err) { toast.error(err?.message || 'Photo upload failed') }
     finally { setUploading(false) }
   }
 

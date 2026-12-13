@@ -48,7 +48,8 @@ export default function AdminPortfolio() {
     try {
       const url = await uploadMedia(file)
       setForm(f => ({ ...f, cover_url: url }))
-    } catch { toast.error('Upload failed') }
+      toast.success('Cover image optimized & uploaded')
+    } catch (err) { toast.error(err?.message || 'Upload failed') }
     finally { setUploading(false) }
   }
 

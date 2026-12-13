@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Upload, Trash2, Search, Image } from 'lucide-react'
 import { uploadMedia, getMediaLibrary, deleteMedia } from '../../lib/api.js'
+import { formatBytes } from '../../lib/mediaOptimizer.js'
 import toast from 'react-hot-toast'
 import styles from './AdminMedia.module.css'
 
@@ -28,32 +29,46 @@ export default function AdminMedia() {
     setUploading(true)
     const total = files.length
     let done = 0
+    let totalSaved = 0
     const errors = []
 
     for (const file of files) {
-      // Validate type and size
+      // Validate type and pre-optimization size (optimizer will shrink below Supabase 50MB limit)
       if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
         errors.push(`${file.name}: unsupported file type`)
         done++; continue
       }
-      if (file.size > 50 * 1024 * 1024) {
-        errors.push(`${file.name}: file too large (max 50MB)`)
+      if (file.size > 200 * 1024 * 1024) {
+        errors.push(`${file.name}: file too large (max 200MB before optimization)`)
         done++; continue
       }
       try {
-        await uploadMedia(file)
+        await uploadMedia(file, 'media', {
+          onProgress: (pct) => {
+            const overall = Math.round(((done + pct / 100) / total) * 100)
+            setProgress(overall)
+          },
+          onOptimized: ({ originalSize, optimizedSize, wasOptimized }) => {
+            if (wasOptimized) totalSaved += (originalSize - optimizedSize)
+          },
+        })
         done++
         setProgress(Math.round((done / total) * 100))
-      } catch {
-        errors.push(`${file.name}: upload failed`)
+      } catch (err) {
+        errors.push(err?.message || `${file.name}: upload failed`)
         done++
       }
     }
 
     setUploading(false)
     setProgress(0)
-    if (errors.length) toast.error(`${errors.length} file(s) failed to upload`)
-    else toast.success(`${total} file(s) uploaded successfully`)
+    if (errors.length) {
+      toast.error(errors[0])
+    } else if (totalSaved > 0) {
+      toast.success(`${total} file(s) uploaded (saved ${formatBytes(totalSaved)})`)
+    } else {
+      toast.success(`${total} file(s) uploaded successfully`)
+    }
     load()
   }
 
@@ -88,7 +103,7 @@ export default function AdminMedia() {
           ref={inputRef}
           type="file"
           multiple
-          accept="image/*,video/mp4"
+          accept="image/*,video/*"
           style={{ display:'none' }}
           onChange={e => handleUpload(Array.from(e.target.files))}
         />
@@ -106,13 +121,13 @@ export default function AdminMedia() {
             <div className={styles.progressBar}>
               <div className={styles.progressFill} style={{ width: `${progress}%` }} />
             </div>
-            <span>Uploading... {progress}%</span>
+            <span>Optimizing & uploading... {progress}%</span>
           </div>
         ) : (
           <>
             <Upload size={24} />
             <span>Drag & drop files here, or click to select</span>
-            <span className={styles.dropSub}>JPG, PNG, WebP, MP4 · Max 50MB per file</span>
+            <span className={styles.dropSub}>JPG, PNG, WebP, MP4 · Auto-optimized before upload (max 200MB input, 50MB final)</span>
           </>
         )}
       </div>
