@@ -324,6 +324,11 @@ button {
   opacity: 1;
 }
 
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
 .form-select option {
   background: var(--black-card);
   color: var(--white);
